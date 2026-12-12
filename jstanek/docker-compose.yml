@@ -25,8 +25,11 @@ services:
     build:
       context: ./fe
       dockerfile: Dockerfile
+      # see fe/Dockerfile: bridge sandboxing is broken on this host (missing veth module)
+      network: host
       args:
         - ENV_FRONTEND_API_PATH=/api
+        - ENV_FRONTEND_WS_PATH=/ws
     container_name: jstanek-website-fe
     restart: always
     networks:

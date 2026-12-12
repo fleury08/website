@@ -16,19 +16,24 @@ FROM ubuntu:rolling AS build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3-pip python3-venv \
  && rm -rf /var/lib/apt/lists/*
-# Ubuntu's python3-poetry ships without poetry-plugin-export and lags upstream,
-# so install poetry itself; it stays in this stage and never reaches prod.
-RUN pip3 install --no-cache-dir --break-system-packages poetry
+# Ubuntu's python3-poetry lags upstream, and pip cannot modify Ubuntu's system
+# packages (no RECORD file for `packaging`), so poetry goes into its own venv and
+# never reaches the prod stage. Poetry 2.5 no longer bundles the `export` command,
+# so poetry-plugin-export is installed explicitly.
+RUN python3 -m venv /opt/poetry \
+ && /opt/poetry/bin/pip3 install --no-cache-dir poetry poetry-plugin-export
 
 WORKDIR /app
 # Manifests first: this layer only rebuilds when dependencies change.
 COPY pyproject.toml poetry.lock ./
-RUN python3 -m venv /app/venv \
+RUN /opt/poetry/bin/poetry export --format requirements.txt \
+      --output requirements.txt --without-hashes \
+ && python3 -m venv /app/venv \
  && /app/venv/bin/pip3 install --no-cache-dir --upgrade pip \
- && VIRTUAL_ENV=/app/venv poetry sync --only main --no-root --no-directory
+ && /app/venv/bin/pip3 install --no-cache-dir --requirement requirements.txt
 
 COPY . /app
-RUN poetry build
+RUN /opt/poetry/bin/poetry build
 
 
 ######

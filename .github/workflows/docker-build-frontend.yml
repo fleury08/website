@@ -62,9 +62,12 @@ jobs:
         with:
           context: ./jstanek/fe
           file: ./jstanek/fe/Dockerfile
+          # NOTE: the input is `platforms` (plural). `platform:` is not a
+          # recognised input and build-push-action silently ignores it, which
+          # quietly produced an amd64-only image.
           # A manifest list cannot be loaded into the local daemon, so pull
           # requests only populate the cache instead of pushing.
-          platform: linux/amd64,linux/arm64
+          platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name != 'pull_request' }}
           outputs: ${{ github.event_name == 'pull_request' && 'type=cacheonly' || 'type=registry' }}
           tags: ${{ steps.meta.outputs.tags }}
@@ -74,3 +77,19 @@ jobs:
             ENV_FRONTEND_WS_PATH=/ws
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      # Guards against the platform list being ignored again: the pushed index
+      # must really carry both architectures.
+      - name: Verify the pushed manifest list
+        if: github.event_name != 'pull_request'
+        run: |
+          set -eu
+          tag="$(printf '%s\n' "${{ steps.meta.outputs.tags }}" | head -n1)"
+          echo "Inspecting $tag"
+          raw="$(docker buildx imagetools inspect "$tag" --raw)"
+          for arch in amd64 arm64; do
+            printf '%s' "$raw" | jq -e --arg a "$arch" \
+              '.manifests[] | select(.platform.architecture == $a and .platform.os == "linux")' >/dev/null \
+              || { echo "ERROR: $tag has no linux/$arch entry"; exit 1; }
+            echo "ok: linux/$arch present"
+          done

@@ -19,14 +19,6 @@
 			url: 'https://cenynizke.cz'
 		},
 		{
-
-			date: new Date(2009, 0, 1),
-			title: 'TJ Sokol Přímětice',
-			text: 'Our local football club page. Made with WordPress. Still active and well.',
-			img: sokolprimetice,
-			url: 'https://sokolprimetice.cz'
-		},
-		{
 			date: new Date(2016,0,1),
 			title: 'Binder Advokát',
 			text: 'Static website for a friend. Simple static website made with Bootstrap.',
@@ -41,11 +33,11 @@
 			url: 'https://github.com/fleury08/prettifier'
 		},
 		{
-			date: new Date(2023, 0, 1),
-			title: 'Malučké Vinařství',
-			text: 'Local winehouse, simple static website, made with SvelteKit and Tailwind CSS.',
-			img: maluckevinarstvi,
-			url: 'https://maluckevinarstvi.cz/',
+			date: new Date(2026,11,1),
+			title: 'Hevy Coach',
+			text: 'Coach for lifting weights with Hevy App',
+			img: null,
+			url: 'https://github.com/fleury08/hevy-coach'
 		}
 	]
 </script>

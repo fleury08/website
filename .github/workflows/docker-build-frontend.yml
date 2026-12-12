@@ -1,7 +1,8 @@
 # [AI - BEGIN]
-# GitHub Actions workflow to build and push frontend Docker image
-# Triggers on pushes to main and tags, builds image from fe/ context
-# Uses host networking args as in docker-compose
+# GitHub Actions workflow to build and push a multi-architecture frontend image
+# (linux/amd64 + linux/arm64) to GitHub Container Registry.
+# The image is built from pnpm-lock.yaml, so both architectures get the exact
+# dependency tree `pnpm audit` reports on.
 # [AI - END]
 name: Docker Build Frontend
 
@@ -30,6 +31,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # QEMU lets the amd64 runner execute arm64 layers (pnpm install, vite build).
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -53,11 +58,15 @@ jobs:
             type=sha
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: ./jstanek/fe
           file: ./jstanek/fe/Dockerfile
+          # A manifest list cannot be loaded into the local daemon, so pull
+          # requests only populate the cache instead of pushing.
+          platform: linux/amd64,linux/arm64
           push: ${{ github.event_name != 'pull_request' }}
+          outputs: ${{ github.event_name == 'pull_request' && 'type=cacheonly' || 'type=registry' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |

@@ -1,6 +1,10 @@
+# pnpm-lock.yaml is deliberately NOT ignored: the image builds with
+# `pnpm install --frozen-lockfile`, so the lockfile must reach the build.
+# pnpm-workspace.yaml likewise (it carries the build-permission allowlist).
 node_modules
 .svelte-kit
 build
+test
 .env
 .env.local
 .git
@@ -8,7 +12,6 @@ build
 .idea
 .opencode
 package-lock.json
-pnpm-lock.yaml
 README.md
 Dockerfile
 .dockerignore

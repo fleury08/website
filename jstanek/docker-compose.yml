@@ -11,27 +11,28 @@ services:
     networks:
       - jstanek-website
 
+  # Images are published as multi-architecture (linux/amd64 + linux/arm64)
+  # manifest lists by the GitHub Actions workflows in the repository root, so
+  # `docker compose pull` picks the architecture of the host automatically.
+  #
+  # GHCR packages of a private repository need authentication:
+  #   echo "<token>" | docker login ghcr.io -u <github-user> --password-stdin
+  # To build locally instead, use a single platform (the docker driver cannot
+  # load a manifest list):
+  #   docker build --network=host --platform linux/amd64 -t <image> ./be
   jstanek-be:
-    build:
-      context: ./be
-      dockerfile: Dockerfile
-      network: host
+    image: ghcr.io/fleury08/jstanek-backend:main
     container_name: jstanek-website-be
     restart: always
+    pull_policy: always
     networks:
       - jstanek-website
 
   jstanek-fe:
-    build:
-      context: ./fe
-      dockerfile: Dockerfile
-      # see fe/Dockerfile: bridge sandboxing is broken on this host (missing veth module)
-      network: host
-      args:
-        - ENV_FRONTEND_API_PATH=/api
-        - ENV_FRONTEND_WS_PATH=/ws
+    image: ghcr.io/fleury08/jstanek-frontend:main
     container_name: jstanek-website-fe
     restart: always
+    pull_policy: always
     networks:
       - jstanek-website
 

@@ -1,7 +1,7 @@
+# [AI ASSISTED CODE]
+# pnpm 12 build-permission allowlist. Neither package needs an install script:
+# @sveltejs/kit 3 ships no postinstall, and @parcel/watcher is not in this tree
+# (kept as `false` so it stays denied if a dependency ever pulls it in).
 allowBuilds:
   '@parcel/watcher': false
-  '@sveltejs/kit': set this to true or false
-minimumReleaseAgeExclude:
-  - '@sveltejs/kit@2.69.1'
-onlyBuiltDependencies:
-  - '@parcel/watcher'
+  '@sveltejs/kit': false

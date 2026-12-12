@@ -32,7 +32,9 @@ html {
 }
 
 .website-logo {
-    @apply bg-[url("$lib/assets/img/logo.png")] dark:bg-[url("$lib/assets/img/logo_inverse.png")] w-[75px] h-[25px] bg-contain bg-no-repeat self-center;
+    /* SvelteKit 3 no longer provides the `$lib` alias, so this url must be
+       relative to this file for Vite to bundle the asset. */
+    @apply bg-[url("../img/logo.png")] dark:bg-[url("../img/logo_inverse.png")] w-[75px] h-[25px] bg-contain bg-no-repeat self-center;
 }
 
 .footer{

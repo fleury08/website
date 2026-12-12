@@ -1,7 +1,13 @@
 <script lang="ts">
 	import type { TimelinePointType } from '#lib/types/tools'
 
-	let { first = false, last = false, point } = $props();
+	interface Props {
+		first?: boolean;
+		last?: boolean;
+		point?: TimelinePointType;
+	}
+
+	let { first = false, last = false, point }: Props = $props();
 </script>
 {#if point}
 	<div class="flex gap-3">

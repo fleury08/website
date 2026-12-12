@@ -25,7 +25,7 @@ COPY ./src ./src
 COPY ./components.json .
 COPY ./package.json .
 COPY ./tsconfig.json .
-COPY ./svelte.config.js .
+# SvelteKit 3 no longer reads svelte.config.js - config lives in vite.config.ts
 COPY ./vite.config.ts .
 
 RUN echo "ENV_FRONTEND_API_PATH=${ENV_FRONTEND_API_PATH}" >> .env

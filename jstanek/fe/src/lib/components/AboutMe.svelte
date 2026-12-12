@@ -1,8 +1,8 @@
 <script>
 	import Contact from './Contact.svelte';
-	import portrait from '$lib/assets/img/DSC_7787upBW_closeup.jpg';
-	import CoinParallax from '$lib/components/CoinParallax/CoinParallax.svelte';
-	import Page from '$lib/components/Page.svelte'
+	import portrait from '#lib/assets/img/DSC_7787upBW_closeup.jpg';
+	import CoinParallax from '#lib/components/CoinParallax/CoinParallax.svelte';
+	import Page from '#lib/components/Page.svelte'
 </script>
 
 <Page>

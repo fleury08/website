@@ -1,6 +1,6 @@
 <script lang="ts">
-import TimelinePoint from '$lib/components/TimelinePoint.svelte'
-import type { TimelinePointType } from '$lib/types/tools'
+import TimelinePoint from '#lib/components/TimelinePoint.svelte'
+import type { TimelinePointType } from '#lib/types/tools'
 
 let { points = [] } = $props();
 const sortedPoints = $derived(points.toSorted((a, b) => a.date > b.date ? 1 : -1));

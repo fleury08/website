@@ -1,24 +1,23 @@
 # [AI - BEGIN]
-# GitHub Actions workflow to build and push frontend Docker image
-# Triggers on pushes to main and tags, builds image from fe/ context
-# Uses host networking args as in docker-compose
+# GitHub Actions workflow to build and push backend Docker image
+# Triggers on pushes to main and tags, builds image from be/ context
 # [AI - END]
-name: Docker Build Frontend
+name: Docker Build Backend
 
 on:
   push:
     branches:
       - main
     paths:
-      - 'fe/**'
-      - '.github/workflows/docker-build-frontend.yml'
+      - 'jstanek/be/**'
+      - '.github/workflows/docker-build-backend.yml'
     tags:
-      - 'frontend-v*'
+      - 'backend-v*'
   pull_request:
     branches:
       - main
     paths:
-      - 'fe/**'
+      - 'jstanek/be/**'
 
 jobs:
   build:
@@ -44,7 +43,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/jstanek-frontend
+          images: ghcr.io/${{ github.repository_owner }}/jstanek-backend
           tags: |
             type=ref,event=branch
             type=ref,event=pr
@@ -55,13 +54,10 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
-          context: ./fe
-          file: ./fe/Dockerfile
+          context: ./jstanek/be
+          file: ./jstanek/be/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            ENV_FRONTEND_API_PATH=/api
-            ENV_FRONTEND_WS_PATH=/ws
           cache-from: type=gha
           cache-to: type=gha,mode=max

@@ -1,8 +1,5 @@
 import type { LayoutServerLoad } from './$types';
-import {
-	ENV_FRONTEND_API_PATH,
-	ENV_FRONTEND_WS_PATH,
-} from '$env/static/private';
+import { ENV_FRONTEND_API_PATH, ENV_FRONTEND_WS_PATH } from '$app/env/private';
 
 export const load: LayoutServerLoad = async () => {
 	return {

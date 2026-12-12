@@ -1,13 +1,13 @@
 <script lang="ts">
-	import Page from '$lib/components/Page.svelte'
-	import TimeLine from '$lib/components/TimeLine.svelte'
-	import type { TimelinePointType } from '$lib/types/tools'
+	import Page from '#lib/components/Page.svelte'
+	import TimeLine from '#lib/components/TimeLine.svelte'
+	import type { TimelinePointType } from '#lib/types/tools'
 
-	import cenynizke from '$lib/assets/img/cenynizke.png'
-	import binderadvokat from '$lib/assets/img/binder-advokat.png'
-	import sokolprimetice from '$lib/assets/img/sokolprimetice.png'
-	import prettifier from '$lib/assets/img/PrettifierJSON.png'
-	import maluckevinarstvi from '$lib/assets/img/malucke-vinarstvi.png'
+	import cenynizke from '#lib/assets/img/cenynizke.png'
+	import binderadvokat from '#lib/assets/img/binder-advokat.png'
+	import sokolprimetice from '#lib/assets/img/sokolprimetice.png'
+	import prettifier from '#lib/assets/img/PrettifierJSON.png'
+	import maluckevinarstvi from '#lib/assets/img/malucke-vinarstvi.png'
 
 
 	const points: TimelinePointType[] = [

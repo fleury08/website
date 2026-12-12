@@ -3,7 +3,7 @@ import * as tools from '../../src/lib/tools';
 // [AI ASSISTED CODE]
 
 // Mock svelte store
-vi.mock('$lib/stores/settings', () => ({
+vi.mock('#lib/stores/settings.ts', () => ({
   frontend_api_path: { subscribe: (fn: any) => { fn('http://api.test'); return () => {}; } }
 }));
 

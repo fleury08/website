@@ -1,5 +1,5 @@
-import type { Base64Object, HashObject, MongoDbObject, PasswordOptions, TextObject } from '$lib/types/tools';
-import { frontend_api_path } from '$lib/stores/settings';
+import type { Base64Object, HashObject, MongoDbObject, PasswordOptions, TextObject } from '#lib/types/tools';
+import { frontend_api_path } from '#lib/stores/settings.ts';
 import { get } from 'svelte/store';
 
 

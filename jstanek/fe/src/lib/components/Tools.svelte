@@ -9,22 +9,22 @@
 		generatePassword, generateQrCode,
 		hashText,
 		mongoIdConvert
-	} from '$lib/tools'
-	import type { Base64Object, HashObject, MongoDbObject, PasswordOptions, TextObject } from '$lib/types/tools'
+	} from '#lib/tools.ts'
+	import type { Base64Object, HashObject, MongoDbObject, PasswordOptions, TextObject } from '#lib/types/tools'
 
-	import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '$lib/components/ui/card';
+	import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '#lib/components/ui/card/index.ts';
 
 
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 
-	import { defaultTextObject } from '$lib/tools.js'
-	import Page from '$lib/components/Page.svelte'
-	import {Textarea} from "$lib/components/ui/textarea";
-	import {Label} from "$lib/components/ui/label";
+	import { defaultTextObject } from '#lib/tools.js'
+	import Page from '#lib/components/Page.svelte'
+	import {Textarea} from "#lib/components/ui/textarea/index.ts";
+	import {Label} from "#lib/components/ui/label/index.ts";
 	import {Select, SelectContent, SelectItem} from './ui/select'
 	import SelectTrigger from './ui/select/select-trigger.svelte'
-	import {Input} from "$lib/components/ui/input";
-	import {Checkbox} from "$lib/components/ui/checkbox";
+	import {Input} from "#lib/components/ui/input/index.ts";
+	import {Checkbox} from "#lib/components/ui/checkbox/index.ts";
 
 	type SelectedHash = { name: string; value: string; default?: boolean };
 	const hashes: SelectedHash[] = [

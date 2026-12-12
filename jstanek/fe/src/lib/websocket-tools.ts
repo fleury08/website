@@ -1,12 +1,14 @@
-import { browser } from '$app/environment'
+import { browser } from '$app/env';
 
 export const createWsConnection = (ws_path: string) => {
+	if (!browser) return null;
 
-	if (!browser) return null
-	console.log('Creating WS connection', ws_path)
-	const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-	const host = window.location.host
-	const ws = new WebSocket(protocol + '//' + host + ws_path)
+	console.log('Creating WS connection', ws_path);
+
+	const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+	const host = window.location.host;
+	const ws = new WebSocket(protocol + '//' + host + ws_path);
+
 	ws.addEventListener('open', () => {
 		console.log('Opened WS connection')
 	})

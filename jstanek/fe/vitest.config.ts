@@ -17,10 +17,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '$app/environment': resolve(__dirname, 'test/mocks/$app/environment.ts'),
-      '$app/stores': resolve(__dirname, 'test/mocks/$app/stores.ts'),
+      '$app/env': resolve(__dirname, 'test/mocks/$app/environment.ts'),
       '$app/navigation': resolve(__dirname, 'test/mocks/$app/navigation.ts'),
-      '$lib': resolve(__dirname, 'src/lib')
+      '#lib': resolve(__dirname, 'src/lib')
     },
     conditions: ['browser']
   },

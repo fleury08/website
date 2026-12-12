@@ -1,10 +1,10 @@
 <script lang="ts">
-    import Navigation from '$lib/components/Navigation.svelte'
-    import Footer from '$lib/components/Footer.svelte'
-    import Donations from '$lib/components/Donations.svelte'
-    import Tools from '$lib/components/Tools.svelte'
-    import AboutMe from '$lib/components/AboutMe.svelte'
-    import Projects from '$lib/components/Projects.svelte'
+    import Navigation from '#lib/components/Navigation.svelte'
+    import Footer from '#lib/components/Footer.svelte'
+    import Donations from '#lib/components/Donations.svelte'
+    import Tools from '#lib/components/Tools.svelte'
+    import AboutMe from '#lib/components/AboutMe.svelte'
+    import Projects from '#lib/components/Projects.svelte'
 </script>
 
 

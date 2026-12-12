@@ -11,7 +11,7 @@ describe('createWsConnection', () => {
 
   it('returns null when not browser', async () => {
     // mock $app/environment
-    vi.doMock('$app/environment', () => ({ browser: false }));
+    vi.doMock('$app/env', () => ({ browser: false }));
     const { createWsConnection: fn } = await import('../../src/lib/websocket-tools');
     expect(fn('/test')).toBeNull();
   });
@@ -27,7 +27,7 @@ describe('createWsConnection', () => {
     // @ts-ignore
     (globalThis as any).WebSocket = MockWs;
 
-    vi.doMock('$app/environment', () => ({ browser: true }));
+    vi.doMock('$app/env', () => ({ browser: true }));
     const { createWsConnection: fn } = await import('../../src/lib/websocket-tools');
     const ws = fn('/socket');
     expect(MockWs).toHaveBeenCalledWith('wss://example.com/socket');

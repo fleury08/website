@@ -1,6 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Custom component classes. This file is imported from src/app.css (the one
+   Tailwind root), which is what makes the @apply rules below expand. It must not
+   be imported as a stylesheet on its own, and Tailwind v4 no longer supports the
+   old @tailwind base/components/utilities directives. */
 
 :root{
     @apply bg-white dark:bg-black text-black dark:text-white;
@@ -32,9 +33,9 @@ html {
 }
 
 .website-logo {
-    /* SvelteKit 3 no longer provides the `$lib` alias, so this url must be
-       relative to this file for Vite to bundle the asset. */
-    @apply bg-[url("../img/logo.png")] dark:bg-[url("../img/logo_inverse.png")] w-[75px] h-[25px] bg-contain bg-no-repeat self-center;
+    /* Root-relative so Vite bundles the asset regardless of which stylesheet the
+       expanded rule ends up in (this file is imported by src/app.css). */
+    @apply bg-[url("/src/lib/assets/img/logo.png")] dark:bg-[url("/src/lib/assets/img/logo_inverse.png")] w-[75px] h-[25px] bg-contain bg-no-repeat self-center;
 }
 
 .footer{

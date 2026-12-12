@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "shadcn-svelte/tailwind.css";
 @import "@fontsource-variable/inter";
+/* Imported here (rather than separately) so this file stays the single Tailwind
+   root and its @apply rules are actually expanded. */
+@import "./lib/assets/css/theme.pcss";
 
 @layer base {
   :root {

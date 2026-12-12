@@ -24,3 +24,15 @@ class TestMongoDBTool(unittest.TestCase):
         self.assertRaises(ValueError, mongodb_tool.mongo_id_parse, none_modbo)
         self.assertRaises(ValueError, mongodb_tool.mongo_id_parse, None)
 
+    def test_parse_timestamp_extraction(self):
+        # first 8 hex chars = 0x5f5e1000 = 1600000000
+        obj_id = "5f5e1000" + "0" * 16
+        container = mongodb_tool.MongoDbContainer(object_id=obj_id)
+        dt = mongodb_tool.mongo_id_parse(container)
+        self.assertEqual(dt, datetime.fromtimestamp(0x5f5e1000))
+
+    def test_parse_naive_datetime(self):
+        container = mongodb_tool.MongoDbContainer(object_id="654575eeeb4cdcc6ccc65f08")
+        dt = mongodb_tool.mongo_id_parse(container)
+        self.assertIsNone(dt.tzinfo)  # [AI ASSISTED CODE] timezone-naive
+

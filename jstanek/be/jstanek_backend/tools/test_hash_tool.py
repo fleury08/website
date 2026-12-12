@@ -10,6 +10,7 @@ class TestHashTool(unittest.TestCase):
             "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
         )
         self.test_hash_sha1 = "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3"
+        self.test_hash_md5 = "098f6bcd4621d373cade4e832627b4f6"
 
     def test_hash_text(self):
         obj = hash_tool.HashContainer(text=self.test_text, alg="sha-512")
@@ -40,4 +41,27 @@ class TestHashTool(unittest.TestCase):
         self.assertRaises(ValueError, hash_tool.hash_text, obj)
 
         obj = None
+        self.assertRaises(ValueError, hash_tool.hash_text, obj)
+
+    def test_hash_aliases_and_casefolding(self):
+        obj = hash_tool.HashContainer(text=self.test_text, alg="sha512")
+        self.assertEqual(hash_tool.hash_text(obj), self.test_hash_sha512)
+
+        obj.alg = "SHA-512"
+        self.assertEqual(hash_tool.hash_text(obj), self.test_hash_sha512)
+
+        obj.alg = "SHA256"
+        self.assertEqual(hash_tool.hash_text(obj), self.test_hash_sha256)
+
+        obj.alg = "sha"
+        self.assertEqual(hash_tool.hash_text(obj), self.test_hash_sha1)
+
+        obj.alg = "md5"
+        self.assertEqual(hash_tool.hash_text(obj), self.test_hash_md5)
+
+        obj.alg = "MD"
+        self.assertEqual(hash_tool.hash_text(obj), self.test_hash_md5)
+
+    def test_hash_unsupported_algorithm(self):
+        obj = hash_tool.HashContainer(text=self.test_text, alg="unknown")
         self.assertRaises(ValueError, hash_tool.hash_text, obj)

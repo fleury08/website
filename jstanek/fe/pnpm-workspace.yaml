@@ -1,8 +1,6 @@
 allowBuilds:
   '@parcel/watcher': false
   '@sveltejs/kit': set this to true or false
-  esbuild: set this to true or false
-  svelte-preprocess: set this to true or false
 minimumReleaseAgeExclude:
   - '@sveltejs/kit@2.69.1'
 onlyBuiltDependencies:

@@ -1,3 +1,4 @@
+import random
 import string
 import unittest
 
@@ -5,6 +6,9 @@ from . import passsword_generator
 
 
 class TestPasswordGenerator(unittest.TestCase):
+
+    def setUp(self):
+        random.seed(0)  # [AI ASSISTED CODE] deterministic for tests
 
 
     def test_lowercase_password(self):
@@ -75,3 +79,23 @@ class TestPasswordGenerator(unittest.TestCase):
         self.check_for_letter_in_password(psw, string.ascii_uppercase)
         self.check_for_letter_in_password(psw, string.digits)
         self.check_for_letter_in_password(psw, string.punctuation)
+
+    def test_password_length_zero_raises(self):
+        psw_opt = passsword_generator.PasswordOptions(length=0)
+        self.assertRaises(ValueError, passsword_generator.generate_password, psw_opt)
+
+    def test_password_no_class_raises(self):
+        psw_opt = passsword_generator.PasswordOptions(
+            length=8, lowercase=False, uppercase=False, numeric=False, special=False
+        )
+        self.assertRaises(ValueError, passsword_generator.generate_password, psw_opt)
+
+    def test_password_charset_membership(self):
+        # ensure generated chars are only from allowed sets
+        psw_opt = passsword_generator.PasswordOptions(
+            length=20, lowercase=True, uppercase=True, numeric=False, special=False
+        )
+        psw = passsword_generator.generate_password(psw_opt)
+        allowed = set(string.ascii_lowercase + string.ascii_uppercase)
+        self.assertTrue(set(psw).issubset(allowed))
+

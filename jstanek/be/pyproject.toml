@@ -9,8 +9,8 @@ packages = [{include = "jstanek_backend"}]
 [tool.poetry.dependencies]
 python = "^3.12"
 fastapi = "^0.139.0"
-uvicorn = {extras = ["standard"], version = "^0.1.1"}
-qrcode = "^8.2"
+uvicorn = {extras = ["standard"], version = "^0.56.0"}
+qrcode = {version = "^8.2", extras = ["pil"]}
 
 [tool.poetry.group.dev.dependencies]
 black = "^26.5.1"

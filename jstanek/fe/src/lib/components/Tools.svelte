@@ -120,7 +120,7 @@
 						>
 							{#each passSecurities as passSecurity (passSecurity)}
 								<Button
-									class="w-full"
+									class="w-fit"
 									variant={selectedSecurity === passSecurity ? 'default' : 'outline'}
 									onclick={passTemplateHandler}
 									data-value={passSecurity}>{passSecurity}</Button
@@ -136,24 +136,24 @@
 								bind:value={passwordObject.length}
 							/>
 						</div>
-						<div>
+						<div class="w-full flex gap-3">
 							<Checkbox bind:checked={passwordObject.uppercase} id="passwordSubsetUppercase" />
 							<Label for="passwordSubsetUppercase">Uppercase letters [A-Z]</Label>
 						</div>
 
-						<div>
+						<div class="w-full flex gap-3">
 							<Checkbox bind:checked={passwordObject.lowercase} id="passwordSubsetLowercase" />
 							<Label for="passwordSubsetLowercase">Lowercase letters [a-z]</Label>
 						</div>
-						<div>
+						<div class="w-full flex gap-3">
 							<Checkbox id="passwordSubsetNumbers" bind:checked={passwordObject.numeric} />
 							<Label for="passwordSubsetNumbers">Numbers [0-9]</Label>
 						</div>
-						<div>
+						<div class="w-full flex gap-3">
 							<Checkbox bind:checked={passwordObject.special} id="passwordSubsetSymbols" />
 							<Label for="passwordSubsetSymbols">Special characters [$#/...]</Label>
 						</div>
-						<div>
+						<div class="w-full flex-col flex gap-3">
 							<Label for="passwordOutput">Password</Label>
 							<Textarea rows={4} id="passwordOutput" value={generated.password} />
 						</div>

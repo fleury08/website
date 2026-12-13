@@ -6,7 +6,6 @@
 </script>
 
 <Page>
-	{#snippet title()}About Me{/snippet}
 	<div class="flex flex-col sm:flex-row gap-12 sm:gap-24 items-center">
 		<div class="flex flex-col gap-3 w-8/12 sm:w-4/12">
 			<CoinParallax image={portrait} borderless={false} />
